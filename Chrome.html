@@ -1,151 +1,626 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="Assets/icons/darkgrey-chrome-icon.png" type="image/x-icon" >
-    <link rel="stylesheet" href="./Chrome/chrome.css">
-    <title>New Tab</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e293b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%2338bdf8' stroke-width='2.5'/%3E%3C/svg%3E">
+  <title>TailTab — Bảng điều hướng dự án</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-soft: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --shortcut-bg: #f1f5f9;
+      --shortcut-hover: #e2e8f0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 24px;
+      font-size: 13px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    .navigation a:hover {
+      color: var(--ink);
+    }
+
+    .nav-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-soft);
+      transition: background-color 0.15s;
+    }
+
+    .nav-icon-btn:hover {
+      background-color: var(--shortcut-hover);
+      color: var(--ink);
+    }
+
+    .avatar-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-hero {
+      margin-top: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: var(--ink);
+    }
+
+    .brand-logo span {
+      color: var(--accent);
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 90%;
+      max-width: 600px;
+      height: 52px;
+      margin: 32px auto 36px;
+      padding: 0 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.12);
+    }
+
+    .search-bar .group-1 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .search-icon {
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+    }
+
+    .search-input input {
+      border: none;
+      outline: none;
+      width: 100%;
+      background: transparent;
+      color: var(--ink);
+      font-size: 15px;
+      user-select: text;
+    }
+
+    .search-bar .group-2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink-soft);
+    }
+
+    .tool-btn {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 6px;
+      border-radius: 50%;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .tool-btn:hover {
+      background-color: var(--shortcut-bg);
+      color: var(--accent);
+    }
+
+    .shortcut-list {
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto 80px;
+      padding: 0 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .shortcut-item {
+      position: relative;
+    }
+
+    .shortcut-item a {
+      text-decoration: none;
+      color: var(--ink);
+      display: block;
+    }
+
+    .shortcut {
+      width: 112px;
+      height: 112px;
+      padding: 12px 8px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: background-color 0.15s, transform 0.15s;
+    }
+
+    .shortcut:hover {
+      background-color: var(--shortcut-hover);
+      transform: translateY(-2px);
+    }
+
+    .thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--shortcut-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .thumb img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    #add-shortcut .thumb {
+      background-color: #eff6ff;
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .shortcut .title {
+      width: 96px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .delete-shortcut-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-size: 12px;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+
+    .shortcut-item:hover .delete-shortcut-btn {
+      display: flex;
+    }
+
+    .delete-shortcut-btn:hover {
+      background: #fee2e2;
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+
+    .footer {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+    }
+
+    .customize-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .customize-btn:hover {
+      background-color: var(--shortcut-bg);
+    }
+  </style>
 </head>
 <body>
-    <div class="chrome">
-        <div class="navigation">
-            <a href="" class="gmail" target="_blank">Gmail</a>
-            <a href="" class="images" target="_blank">Images</a>
-            <a href="" class="search-lab" target="_blank">
-                <img src="Assets/icons/search-lab.png" alt="Search Labs">
-            </a>
-            <a href="" class="google-apps" target="_blank">
-                <img src="Assets/icons/apps.svg" alt="Google apps">
-            </a>
-            <div class="google-account">
-                <img src="Assets/icons/Profile.jpg" alt="Google Account">
-            </div>
-        </div>
-    
-    <div class="name"><img src="Assets/icons/google.svg" alt="Google"></div>
-
-    <div class="search-bar">
-        <div class="group-1">
-            <div class="search-icon"><img src="Assets/icons/search-outline.png" alt=""></div>
-            <div class="seach-input">
-                <input type="text" placeholder="Search Google or type a URL" autofocus>
-            </div>
-        </div>
-        <div class="group-2">
-            <div class="google-mic">
-                <img src="Assets/icons/google-micro.png" alt="">
-            </div>
-            <div class="google-lens">
-                <img src="Assets/icons/google-lens.png" alt="">
-            </div>
-        </div>
+  <div class="chrome">
+    <div class="navigation">
+      <a href="https://mail.google.com" target="_blank" rel="noopener noreferrer">Thư điện tử</a>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="./Facebook/tailbook.html" class="nav-icon-btn" title="TailBook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+        </svg>
+      </a>
+      <div class="avatar-badge" title="ScorpioNov2">SN</div>
     </div>
 
-    <div class="shortcut-list">
-        <a href="https://www.youtube.com/">
-            <div class="shortcut" draggable="true">
-                <div class="thumb">
-                    <img src="Assets/icons/favicon-youtube.png" alt="">
-                </div>
-                <p class="title">Youtube</p>
-            </div>
-        </a>
-        <a href="https://mail.google.com/mail/u/0/#inbox">
-            <div class="shortcut" draggable="true">
-                <div class="thumb">
-                    <img src="Assets/icons/favicon-gmail.png" alt="">
-                </div>
-                <p class="title">Gmail</p>
-            </div>
-        </a>
-        <a href="https://drive.google.com/drive/u/0/home?ths=true">
-            <div class="shortcut" draggable="true">
-                <div class="thumb">
-                    <img src="Assets/icons/favicon-ggdriver.png" alt="">
-                </div>
-                <p class="title">Google Driver</p>
-            </div>
-        </a>
-        <a href="./Tiếng Nga web/Từ vựng tiếng Nga theo chủ đề - Học tiếng Nga cơ bản.html">
-            <div class="shortcut" draggable="true">
-                <div class="thumb">
-                    <img src="Assets/icons/favicon2_.png" alt="">
-                </div>
-                <p class="title">Học Tiếng Nga</p>
-            </div>
-        </a>
+    <div class="brand-hero">
+      <div class="brand-logo">
+        <svg width="40" height="40" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#0f172a"/>
+          <circle cx="16" cy="16" r="7" stroke="#38bdf8" stroke-width="2.6"/>
+          <circle cx="16" cy="16" r="2.2" fill="#ffffff"/>
+        </svg>
+        <div>Tail<span>Tab</span></div>
+      </div>
+      <p class="brand-sub">Trang điều hướng nhanh các bài tập thực hành & mini-projects</p>
+    </div>
 
-        <a href="./Facebook/facebook.html">
-            <div class="shortcut" draggable="true">
-                <div class="thumb">
-                    <img src="./Facebook/assets/fb-ico.ico" alt="">
-                </div>
-                <p class="title">Facebook</p>
-            </div>
-        </a>
-        
-        <a href="./Phone/phone.html">
-            <div class="shortcut" draggable="true">
-                <div class="thumb">
-                    <img src="./Phone/assets/pics/iphone-x.png" alt="">
-                </div>
-                <p class="title">Iphone</p>
-            </div>
-        </a>
-        
-        <a href="https://ScorpioNov2.github.io/Random-Words/randomword.html">
-            <div class="shortcut" draggable="true">
-                <div class="thumb">
-                    <img src="./Assets/icons/dice.png" alt="">
-                </div>
-                <p class="title">Random Words</p>
-            </div>
-        </a>
-
-        <a href="./GameFlappyBird/FlappyBird.html">
-            <div class="shortcut" draggable="true">
-                <div class="thumb">
-                    <img src="GameFlappyBird/FlappyBirdAssets/Game Objects/yellowbird-midflap.png" alt="">
-                </div>
-                <div class="title">Game Flappy Bird</div>
-            </div>
-        </a>
-
-        <div class="shortcut" id="add-shortcut">
-            <div class="thumb">
-                <img src="Assets/icons/add.svg" alt="">
-            </div>
-            <p class="title">Add shortcut</p>
+    <div class="search-bar">
+      <div class="group-1">
+        <div class="search-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
         </div>
+        <div class="search-input">
+          <input type="text" id="searchInput" placeholder="Tìm kiếm hoặc nhập địa chỉ web (nhấn Enter)..." autofocus>
+        </div>
+      </div>
+      <div class="group-2">
+        <div class="tool-btn" id="clearSearchBtn" title="Xóa nội dung tìm kiếm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="shortcut-list" id="shortcutList">
+      <div class="shortcut-item">
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
+          <div class="shortcut">
+            <div class="thumb">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+            </div>
+            <p class="title">YouTube</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="shortcut-item">
+        <a href="https://mail.google.com" target="_blank" rel="noopener noreferrer">
+          <div class="shortcut">
+            <div class="thumb">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </div>
+            <p class="title">Hộp thư</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="shortcut-item">
+        <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer">
+          <div class="shortcut">
+            <div class="thumb">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+              </svg>
+            </div>
+            <p class="title">Lưu trữ đám mây</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="shortcut-item">
+        <a href="./Tiếng Nga web/Từ vựng tiếng Nga theo chủ đề - Học tiếng Nga cơ bản.html">
+          <div class="shortcut">
+            <div class="thumb">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 8 6 6"/>
+                <path d="m4 14 6-6 2-3"/>
+                <path d="M2 5h12"/>
+                <path d="M7 2h1"/>
+                <path d="m22 22-5-10-5 10"/>
+                <path d="M14 18h6"/>
+              </svg>
+            </div>
+            <p class="title">Học Tiếng Nga</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="shortcut-item">
+        <a href="./Facebook/tailbook.html">
+          <div class="shortcut">
+            <div class="thumb">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+              </svg>
+            </div>
+            <p class="title">TailBook</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="shortcut-item">
+        <a href="./Phone/phone.html">
+          <div class="shortcut">
+            <div class="thumb">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+                <path d="M12 18h.01"/>
+              </svg>
+            </div>
+            <p class="title">Phone UI</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="shortcut-item">
+        <a href="https://pages.github.com" target="_blank" rel="noopener noreferrer">
+          <div class="shortcut">
+            <div class="thumb">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+                <path d="M16 8h.01M8 8h.01M8 16h.01M16 16h.01M12 12h.01"/>
+              </svg>
+            </div>
+            <p class="title">Random Words</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="shortcut-item">
+        <a href="./GameFlappyBird/FlappyBird.html">
+          <div class="shortcut">
+            <div class="thumb">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="6" x2="10" y1="12" y2="12"/>
+                <line x1="8" x2="8" y1="10" y2="14"/>
+                <line x1="15" x2="15.01" y1="13" y2="13"/>
+                <line x1="18" x2="18.01" y1="11" y2="11"/>
+                <rect width="20" height="12" x="2" y="6" rx="2"/>
+              </svg>
+            </div>
+            <p class="title">Flappy Bird</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="shortcut" id="add-shortcut">
+        <div class="thumb">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5v14"/>
+          </svg>
+        </div>
+        <p class="title">Thêm lối tắt</p>
+      </div>
     </div>
 
     <div class="footer">
-        <div class="customize-chrome">
-            <img src="Assets/icons/icon_pencil.svg" alt="">
-            <p>Customize Chrome</p>
-        </div>
+      <button type="button" class="customize-btn" id="themeToggleBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <span>Đổi nền giao diện</span>
+      </button>
     </div>
+  </div>
 
-    </div>
-</body>
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const addShortcutBtn = document.getElementById("add-shortcut");
+    const shortcutList = document.getElementById("shortcutList");
 
-<script>
-    let chromeElm = document.querySelector(".chrome");
-    let searchbarElm = document.querySelector(".seach-input");
-    let searchInputElm = searchbarElm.querySelector("input");
-    let playAudio = function () {
-        let hahaSound = chromeElm.querySelector(".haha-sound");
-        hahaSound.load();
-        hahaSound.play();
-    }
-
-    document.onkeydown = (e) => {
-        if(e.code == "Enter") {
-            // Code
+    // 1. Sửa lỗi URL tìm kiếm DuckDuckGo (thêm ?q=)
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const query = searchInput.value.trim();
+        if (!query) return;
+        if (/^https?:\/\//i.test(query)) {
+          window.open(query, "_blank", "noopener,noreferrer");
+        } else if (query.includes(".") && !query.includes(" ")) {
+          window.open("https://" + query, "_blank", "noopener,noreferrer");
+        } else {
+          window.open("https://duckduckgo.com/?q=" + encodeURIComponent(query), "_blank", "noopener,noreferrer");
         }
-    }
-    
+      }
+    });
 
-</script>
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.focus();
+    });
+
+    // 2. Lưu trạng thái màu nền vào localStorage
+    const themes = ["#f8fafc", "#faf9f6", "#f0fdf4", "#eff6ff"];
+    let themeIdx = parseInt(localStorage.getItem("tailtab_theme_idx") || "0", 10);
+    if (isNaN(themeIdx) || themeIdx < 0 || themeIdx >= themes.length) themeIdx = 0;
+    document.documentElement.style.setProperty("--bg", themes[themeIdx]);
+
+    themeToggleBtn.addEventListener("click", () => {
+      themeIdx = (themeIdx + 1) % themes.length;
+      document.documentElement.style.setProperty("--bg", themes[themeIdx]);
+      localStorage.setItem("tailtab_theme_idx", themeIdx.toString());
+    });
+
+    // 3. Lưu & khôi phục các lối tắt tự thêm bằng localStorage + chống XSS
+    const STORAGE_KEY = "tailtab_custom_shortcuts";
+
+    function loadCustomShortcuts() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCustomShortcuts(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function renderCustomShortcut(item, index) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "shortcut-item custom-shortcut";
+
+      const link = document.createElement("a");
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      const card = document.createElement("div");
+      card.className = "shortcut";
+
+      const thumb = document.createElement("div");
+      thumb.className = "thumb";
+
+      const initial = document.createElement("strong");
+      initial.style.fontSize = "16px";
+      initial.style.color = "#2563eb";
+      initial.textContent = item.name.charAt(0).toUpperCase();
+      thumb.appendChild(initial);
+
+      const title = document.createElement("p");
+      title.className = "title";
+      title.textContent = item.name;
+
+      card.appendChild(thumb);
+      card.appendChild(title);
+      link.appendChild(card);
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "delete-shortcut-btn";
+      delBtn.title = "Xóa lối tắt";
+      delBtn.textContent = "×";
+      delBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const current = loadCustomShortcuts();
+        current.splice(index, 1);
+        saveCustomShortcuts(current);
+        refreshCustomShortcuts();
+      });
+
+      wrapper.appendChild(link);
+      wrapper.appendChild(delBtn);
+      shortcutList.insertBefore(wrapper, addShortcutBtn);
+    }
+
+    function refreshCustomShortcuts() {
+      document.querySelectorAll(".custom-shortcut").forEach((el) => el.remove());
+      const items = loadCustomShortcuts();
+      items.forEach((item, idx) => renderCustomShortcut(item, idx));
+    }
+
+    refreshCustomShortcuts();
+
+    addShortcutBtn.addEventListener("click", () => {
+      const name = prompt("Nhập tên lối tắt:");
+      if (!name || !name.trim()) return;
+
+      let url = prompt("Nhập đường dẫn URL (ví dụ: https://github.com):", "https://");
+      if (!url || !url.trim()) return;
+      url = url.trim();
+      if (!/^https?:\/\//i.test(url)) {
+        url = "https://" + url;
+      }
+
+      const items = loadCustomShortcuts();
+      items.push({ name: name.trim(), url });
+      saveCustomShortcuts(items);
+      refreshCustomShortcuts();
+    });
+  </script>
+</body>
 </html>

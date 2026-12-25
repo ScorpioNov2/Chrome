@@ -1,122 +1,369 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="assets/fb-ico.ico" type="image/x-icon">
-    <link rel="stylesheet" href="assets/facebook.css">
-    <title>Facebook - Đăng nhập hoặc đăng ký</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M9 8h11a3 3 0 0 1 3 3v13H11a2 2 0 0 0-2 2V8z' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E">
+    <title>TailBook — Lưu giữ ghi chú & kết nối cộng đồng đọc</title>
+    <style>
+        :root {
+            --bg-main: #f3f4f6;
+            --card-bg: #ffffff;
+            --brand-color: #2563eb;
+            --brand-hover: #1d4ed8;
+            --secondary-btn: #16a34a;
+            --secondary-hover: #15803d;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+            --border-color: #d1d5db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Bố cục 2 cột giống cấu trúc gốc */
+        .wrapper {
+            max-width: 980px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 96px 24px 112px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+        }
+
+        .intro {
+            flex: 1;
+            max-width: 500px;
+            padding-bottom: 32px;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .name {
+            font-size: 52px;
+            font-weight: 800;
+            color: var(--brand-color);
+            letter-spacing: -1.5px;
+            line-height: 1;
+        }
+
+        .slogan {
+            display: block;
+            font-size: 24px;
+            line-height: 1.35;
+            color: var(--text-dark);
+            font-weight: 400;
+        }
+
+        .loginboard {
+            width: 100%;
+            max-width: 396px;
+        }
+
+        .inputboard {
+            background: var(--card-bg);
+            padding: 18px 16px 24px;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .inputboard input {
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 16px;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .inputboard input:focus {
+            border-color: var(--brand-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .login-button {
+            width: 100%;
+            background-color: var(--brand-color);
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            padding: 13px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.15s;
+        }
+
+        .login-button:hover {
+            background-color: var(--brand-hover);
+        }
+
+        .forget-password {
+            margin-top: 14px;
+            font-size: 14px;
+            color: var(--brand-color);
+            text-decoration: none;
+        }
+
+        .forget-password:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            width: 100%;
+            height: 1px;
+            background-color: #e5e7eb;
+            margin: 20px 0;
+        }
+
+        .create-account-button {
+            display: inline-block;
+            background-color: var(--secondary-btn);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 13px 20px;
+            border-radius: 6px;
+            transition: background-color 0.15s;
+        }
+
+        .create-account-button:hover {
+            background-color: var(--secondary-hover);
+        }
+
+        .notice-box {
+            display: none;
+            width: 100%;
+            margin-top: 14px;
+            padding: 10px 12px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #1e40af;
+            text-align: center;
+        }
+
+        .makepage {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        .makepage a {
+            color: var(--text-dark);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .makepage a:hover {
+            text-decoration: underline;
+        }
+
+        /* Chân trang nhiều ngôn ngữ & tiện ích giống bản gốc */
+        .footer {
+            background-color: var(--card-bg);
+            padding: 24px 24px 32px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .footer-container {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .languages, .utilities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            line-height: 1.6;
+        }
+
+        .footer-line {
+            height: 1px;
+            background-color: #e5e7eb;
+            margin: 10px 0;
+        }
+
+        .footer span {
+            cursor: pointer;
+        }
+
+        .copyright {
+            margin-top: 18px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 860px) {
+            .wrapper {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px 64px;
+                gap: 32px;
+            }
+            .brand-row {
+                justify-content: center;
+            }
+            .intro {
+                padding-bottom: 0;
+            }
+            .name {
+                font-size: 42px;
+            }
+            .slogan {
+                font-size: 19px;
+            }
+        }
+    </style>
 </head>
 <body>
     <div class="wrapper">
         <div class="intro">
-            <h1 class="name">facebook</h1>
-            <span class="slogan">Facebook giúp bạn kết nối và chia sẻ </br>
-                với mọi người trong cuộc sống của bạn.
+            <div class="brand-row">
+                <svg width="44" height="44" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <rect width="32" height="32" rx="8" fill="#2563eb"/>
+                    <path d="M9.5 8.5h10.5a3 3 0 0 1 3 3v12H11.5a2 2 0 0 0-2 2v-17z" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M13 13h6M13 17h4" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <h1 class="name">TailBook</h1>
+            </div>
+            <span class="slogan">
+                TailBook giúp bạn lưu giữ ghi chú, chia sẻ đầu sách hay<br>
+                và kết nối cùng cộng đồng học tập mỗi ngày.
             </span>
         </div>
+
         <div class="loginboard">
             <div class="inputboard">
-                <input type="text" class="account" placeholder="Email hoặc số điện thoại"></br>
-                <input type="password" class="password" placeholder="Mật khẩu">
-                <div class="login-button">Đăng nhập</div>
-                <a href="http://" target="_blank" rel="noopener noreferrer" class="forget-password">Quên mật khẩu?</a>
-                <a href="http://" target="_blank" rel="noopener noreferrer" class="create-account-button">Tạo tài khoản mới</a>
+                <input type="text" class="account" placeholder="Tên người dùng hoặc mã thẻ thư viện" autocomplete="off">
+                <input type="text" class="workspace-id" placeholder="Mã kệ sách hoặc nhóm đọc (tùy chọn)" autocomplete="off">
+                <div class="login-button">Mở không gian đọc</div>
+                <a href="#preview" class="forget-password" id="guideLink">Xem hướng dẫn tạo kệ sách?</a>
+                <div class="divider"></div>
+                <a href="#new-shelf" class="create-account-button" id="newShelfBtn">Tạo kệ ghi chú mới</a>
+                <div class="notice-box" id="noticeBox"></div>
             </div>
-            <div class="makepage"><a href="http://" target="_blank" rel="noopener noreferrer">Tạo Trang</a> dành cho người nổi tiếng, thương hiệu hoặc doanh </br> nghiệp.</div>
+            <div class="makepage">
+                <a href="#club" id="clubLink">Tạo Câu lạc bộ</a> dành cho nhóm nghiên cứu, lớp học hoặc tác giả độc lập.
+            </div>
         </div>
     </div>
+
     <div class="footer">
-        <div class="languages">
-            <span class="vietnam">Tiếng Việt</span>
-            <span class="english">English(UK)</span>
-            <span class="china">中文(台灣)</span>
-            <span class="korea">한국어</span>
-            <span class="japan">日本語</span>
-            <span class="france">Français (France)</span>
-            <span class="thailand">ภาษาไทย</span>
-            <span class="Spanish">Español</span>
-            <span class="germany">Deutsch</span>
-            <span class="italia">Italiano</span>
-        </div>
-        
-        <div class="utilities">
-            <span class="signup">Đăng ký</span>
-            <span class="login">Đăng nhập</span>
-            <span class="messenger">Messenger</span>
-            <span class="facebook-lite">Facebook Lite</span>
-            <span class="video">Video</span>
-            <span class="location">Địa điểm</span>
-            <span class="game">Trò chơi</span>
-            <span class="marketplace">Marketplace</span>
-            <span class="metapay">Meta Pay</span>
-            <span class="shop-on-meta">Cửa hàng trên Meta</span>
-            <span class="metaquest">Meta Quest</span>
-            <span class="raybanmeta">Ray-Ban Meta</span>
-            <span class="metaAI">Meta AI</span>
-            <span class="instagram">Instagram</span>
-            <span class="threads">Threads</span>
-            <span class="campaign">Chiến dịch gây quỹ</span>
-            <span class="service">Dịch vụ</span>
-            <span class="center">Trung tâm thông tin bỏ phiếu</span>
-            <span class="privacy-policy">Chính sách quyền riêng tư</span>
-            <span class="privacy-center">Trung tâm quyền riêng tư</span>
-            <span class="group">Nhóm</span>
-            <span class="introduce">Giới thiệu</span>
-            <span class="create-ads">Tạo quảng cáo</span>
-            <span class="create-page">Tạo Trang</span>
-            <span class="developer">Nhà phát triển</span>
-            <span class="recruitment">Tuyển dụng</span>
-            <span class="cookie">Cookie</span>
-            <span class="choose-ads">Lựa chọn quảng cáo</span>
-            <span class="clause">Điều khoản</span>
-            <span class="help">Trợ giúp</span>
-            <span class="clause">Tải thông tin liên hệ lên & đối tượng không phải người dùng</span>
-        </div>
+        <div class="footer-container">
+            <div class="languages">
+                <span>Tiếng Việt</span>
+                <span>English (UK)</span>
+                <span>中文(台灣)</span>
+                <span>한국어</span>
+                <span>日本語</span>
+                <span>Français (France)</span>
+                <span>ภาษาไทย</span>
+                <span>Español</span>
+                <span>Deutsch</span>
+                <span>Italiano</span>
+            </div>
 
-        <div class="copyright">Meta © 2024</div>
+            <div class="footer-line"></div>
+
+            <div class="utilities">
+                <span>Tạo kệ sách</span>
+                <span>Khám phá</span>
+                <span>Thảo luận</span>
+                <span>TailBook Lite</span>
+                <span>Tài liệu mở</span>
+                <span>Thư viện</span>
+                <span>Thử thách đọc</span>
+                <span>Trao đổi sách</span>
+                <span>Ghi chú nhanh</span>
+                <span>Danh mục</span>
+                <span>Nhóm học tập</span>
+                <span>Giới thiệu</span>
+                <span>Nhà phát triển</span>
+                <span>Quy tắc cộng đồng</span>
+                <span>Quyền riêng tư</span>
+                <span>Điều khoản</span>
+                <span>Trợ giúp</span>
+                <span>Bản mẫu giao diện Front-end (UI Demo)</span>
+            </div>
+
+            <div class="copyright">TailBook UI Practice © 2026</div>
+        </div>
     </div>
+
     <script>
-        let loginBtn = document.querySelector('.login-button');
-        let accountInput = document.querySelector('.account');
-        let passwordInput = document.querySelector('.password');
-        let footer = document.querySelector('.footer');
-        let elementsFooter = footer.querySelectorAll("span");
+        const loginBtn = document.querySelector('.login-button');
+        const accountInput = document.querySelector('.account');
+        const workspaceInput = document.querySelector('.workspace-id');
+        const noticeBox = document.getElementById('noticeBox');
+        const footerSpans = document.querySelectorAll('.footer span');
 
-        elementsFooter.forEach((e) => {
-            e.addEventListener("mouseover", () => {
-                e.style.textDecoration = "underline";
-            })
+        footerSpans.forEach((span) => {
+            span.addEventListener('mouseover', () => {
+                span.style.textDecoration = 'underline';
+            });
+            span.addEventListener('mouseleave', () => {
+                span.style.textDecoration = 'none';
+            });
+        });
 
-            e.addEventListener("mouseleave", () => {
-                e.style.textDecoration = "none";
-            }
-
-        )});
-
+        function showNotice(message) {
+            noticeBox.textContent = message;
+            noticeBox.style.display = 'block';
+        }
 
         loginBtn.onclick = () => {
-            var account = `Account: ${accountInput.value};`;
-            var password = `Password: ${passwordInput.value}`;
+            const user = accountInput.value.trim() || 'Độc giả khách';
+            const shelf = workspaceInput.value.trim() || 'Kệ chung';
+            showNotice(`Xin chào ${user}! Bạn đang xem giao diện mẫu của "${shelf}" (không lưu hay tải xuống dữ liệu).`);
+        };
 
-            // Dữ liệu bạn muốn lưu
-            const data = [account,password];
-            const blob = new Blob([data], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
+        document.getElementById('guideLink').onclick = (e) => {
+            e.preventDefault();
+            showNotice('Nhập tên bất kỳ và bấm "Mở không gian đọc" để thử tương tác giao diện.');
+        };
 
-            // Tạo một liên kết để tải xuống
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'data.txt';
-            document.body.appendChild(a);
-            a.click();
+        document.getElementById('newShelfBtn').onclick = (e) => {
+            e.preventDefault();
+            showNotice('Chế độ xem trước UI: Tính năng tạo kệ mới đang ở trạng thái tĩnh.');
+        };
 
-            // Dọn dẹp
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-    </script> 
- 
-    <!-- <script type="module" src="./facebook.js"></script> -->
+        document.getElementById('clubLink').onclick = (e) => {
+            e.preventDefault();
+            showNotice('Chế độ xem trước UI: Trang tạo Câu lạc bộ chỉ phục vụ mục đích minh họa bố cục.');
+        };
+    </script>
 </body>
 </html>
